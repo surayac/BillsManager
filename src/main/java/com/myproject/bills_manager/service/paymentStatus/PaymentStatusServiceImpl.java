@@ -47,7 +47,7 @@ public class PaymentStatusServiceImpl implements PaymentStatusService {
     @Override
     public List<Long> getPaidBillsIds(Integer month, Integer year) {
         return paymentStatusRepository.findAllByMonthAndYear(month, year)
-                .stream()
+                 .stream()
                 .filter(PaymentStatus::getPaid)
                 .map(ps -> ps.getBill().getId())
                 .toList();
