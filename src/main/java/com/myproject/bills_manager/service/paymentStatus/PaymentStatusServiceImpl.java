@@ -54,9 +54,28 @@ public class PaymentStatusServiceImpl implements PaymentStatusService {
     }
 
     @Override
-    public List<PaymentStatus> getMonthlyStatus(Integer month, Integer year) {
+public List<PaymentStatus> getMonthlyStatus(Integer month, Integer year) {
 
-        return paymentStatusRepository.findAllByMonthAndYear(month, year);
+    List<PaymentStatus> existingStatus =
+            paymentStatusRepository.findAllByMonthAndYear(month, year);
+
+    if (!existingStatus.isEmpty()) {
+        return existingStatus;
     }
+
+    List<Bill> activeBills = billRepository.findAllByActiveTrue();
+
+    List<PaymentStatus> generatedStatus = activeBills.stream()
+            .map(bill -> PaymentStatus.builder()
+                    .bill(bill)
+                    .month(month)
+                    .year(year)
+                    .paid(false)
+                    .build()
+            )
+            .toList();
+
+    return paymentStatusRepository.saveAll(generatedStatus);
+}
     
 }
