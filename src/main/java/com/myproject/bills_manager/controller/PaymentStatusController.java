@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.myproject.bills_manager.dto.request.PaymentStatusRequestDTO;
+import com.myproject.bills_manager.dto.response.PaymentStatusResponseDTO;
+import com.myproject.bills_manager.mapper.PaymentStatusMapper;
 import com.myproject.bills_manager.service.paymentStatus.PaymentStatusService;
 
 import jakarta.validation.Valid;
@@ -23,6 +25,7 @@ import lombok.RequiredArgsConstructor;
 public class PaymentStatusController {
 
     private final PaymentStatusService paymentStatusService;
+    private final PaymentStatusMapper paymentStatusMapper;
 
     @PostMapping
     public ResponseEntity<Void> markPayment(
@@ -44,5 +47,19 @@ public class PaymentStatusController {
 
         return ResponseEntity.ok(
                 paymentStatusService.getPaidBillsIds(month, year));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<PaymentStatusResponseDTO>> getMonthlyStatus(
+            @RequestParam Integer month,
+            @RequestParam Integer year) {
+
+        List<PaymentStatusResponseDTO> response = paymentStatusService
+                .getMonthlyStatus(month, year)
+                .stream()
+                .map(paymentStatusMapper::toResponseDTO)
+                .toList();
+
+        return ResponseEntity.ok(response);
     }
 }
