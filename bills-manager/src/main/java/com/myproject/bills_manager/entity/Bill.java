@@ -8,12 +8,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name="bills")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -26,7 +28,7 @@ public class Bill {
     @Column(nullable = false, unique = true, length = 100)
     private String name;
 
-    @Column(name = "due_day", nullable = false)
+    @Column(name="due_day", nullable = false)
     private Integer dueDay;
     
     @Builder.Default
