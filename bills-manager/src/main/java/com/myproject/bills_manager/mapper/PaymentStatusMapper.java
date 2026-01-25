@@ -11,5 +11,6 @@ public interface PaymentStatusMapper {
 
     @Mapping(source = "bill.id", target = "billId")
     @Mapping(source = "bill.name", target = "billName")
+    @Mapping(source = "bill.dueDay", target = "dueDay")
     PaymentStatusResponseDTO toResponseDTO(PaymentStatus entity);
 }
